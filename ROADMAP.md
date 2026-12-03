@@ -1,6 +1,6 @@
 # Notes & Codes — Roadmap
 
-Last updated: 2026-11-25
+Last updated: 2026-12-03
 
 ## 🎯 Next up
 
@@ -14,7 +14,7 @@ Security dependency follow-up added on **2026-10-08** after checking the current
 
 | At a glance | Status / order |
 | --- | --- |
-| [Security dependencies](#november-security-patch-handoff) | November patches released in v1.22.0; GitHub confirms 27 imported alerts fixed and one minimatch alert open. Earlier S3 qualification decisions are preserved. |
+| [Security dependencies](#december-tar-follow-up) | `tar` 7.5.24 verified in a clean install. `tar` 8 awaits build-tool support. The [November minimatch follow-up](#november-security-patch-handoff) is still open. |
 | [Reliability](#1-reliability--completed) | R1–R4 released in v1.21.1. |
 | [UI and performance](#2-ui-and-performance--planned) | Libron and part of P2 shipped in v1.22.0. U4 and U5 shipped in v1.22.1. Quick Open accessibility shipped in v1.22.2. Open work includes folder-tree access and performance, search speed, and large Markdown previews. |
 | [Delivery and existing features](#3-delivery-and-existing-features) | Bounded full CI qualification merged. Safe Replace follows the deferred MSIX trial, then snippet placeholders. |
@@ -25,6 +25,11 @@ Security dependency follow-up added on **2026-10-08** after checking the current
 ---
 
 ## Security dependencies — 2026-10-08 follow-up
+
+### December tar follow-up
+
+- [x] **`tar` 7.5.24 lockfile update verified locally (2026-12-03).** A clean npm install gave both packaging paths the same patched copy, and the targeted advisory disappeared from npm audit. Fresh `node-gyp` header extraction and the Windows x64 installer and portable builds passed. [CVE-2026-140242](https://github.com/advisories/GHSA-ph3c-p786-j4rp).
+- [ ] **`tar` 8 blocked on build-tool support.** The six Dependabot alerts require version 8. Both packaging paths still request version 7, and `node-gyp` uses the version 7 streaming API. Recheck both dependencies when upstream releases compatible versions. [Dependabot alerts](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot?q=is%3Aopen+manifest%3Apackage-lock.json+package%3Atar) · [Migration guide](https://github.com/isaacs/node-tar/blob/v8.1.1/README.md#migration-from-version-7).
 
 ### v1.22.0 release and installed acceptance
 
