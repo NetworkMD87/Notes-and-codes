@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest'
 import MarkdownIt from 'markdown-it'
+import DOMPurify from 'dompurify'
 import { renderMarkdown, renderMarkdownFragment } from '../../src/renderer/markdownRender'
 
 describe('renderMarkdown', () => {
@@ -56,6 +57,18 @@ describe('renderMarkdown', () => {
 })
 
 describe('renderMarkdownFragment', () => {
+  it('returns an empty fragment when sanitization produces no document', () => {
+    const purifier: { sanitize: (source: string, options: { RETURN_DOM_FRAGMENT: true }) => DocumentFragment | null } = DOMPurify
+    const sanitize = vi.spyOn(purifier, 'sanitize').mockReturnValueOnce(null)
+    try {
+      const fragment = renderMarkdownFragment('# Unavailable')
+      expect(fragment).toBeInstanceOf(DocumentFragment)
+      expect(fragment.childNodes).toHaveLength(0)
+    } finally {
+      sanitize.mockRestore()
+    }
+  })
+
   it.each([
     '',
     '# Heading\n\nParagraph with **bold**, *emphasis*, `code`, café and 😀.\nNext line',

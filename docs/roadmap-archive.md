@@ -1,6 +1,6 @@
 # Roadmap archive
 
-Historical detail retained from the roadmap on 2026-11-05. Current status and open gates are in the [roadmap](../ROADMAP.md). Descriptions below reflect the time of each observation.
+Historical detail retained from the roadmap through 2026-12-15. Current status and open gates are in the [roadmap](../ROADMAP.md). Descriptions below reflect the time of each observation.
 
 ## Earlier security dependency history
 
@@ -9,7 +9,7 @@ Historical detail retained from the roadmap on 2026-11-05. Current status and op
   - **Validation:** build/typecheck, 1,079 unit tests and Windows CI passed, with focused Electron and packaged-app checks. The full local UI run was interrupted under load; focused follow-up retained one temporary-directory cleanup failure after passing app assertions. Manual tray/hotkey checks are optional. Native-picker interaction and installed-app replacement were not manually exercised. [Release evidence and limits](release-1.21.2-evidence.md); [earlier advisory evidence](roadmap-evidence-2026-10-08.md).
   - **Next runtime upgrade:** move to a supported major before [Electron 43 support ends on 2027-01-05](https://releases.electronjs.org/schedule); account for Electron 44's clipboard API migration.
 
-- [ ] **S3 — Compatible patches released in v1.21.2; upstream follow-ups remain.** Updated all affected `brace-expansion` copies, `js-yaml`, `@xmldom/xmldom`, `fast-uri` and `undici` within existing compatible ranges. Retained builder 26.15.3, tar 7.5.22 and builder-util-runtime 9.7.0.
+- [Current S3 follow-up](../ROADMAP.md#earlier-dependency-work) **S3 — Compatible patches released in v1.21.2; upstream follow-ups remain.** Updated all affected `brace-expansion` copies, `js-yaml`, `@xmldom/xmldom`, `fast-uri` and `undici` within existing compatible ranges. Retained builder 26.15.3, tar 7.5.22 and builder-util-runtime 9.7.0.
   - **Blocked on verified upstream fixes (2026-10-13):** `http-cache-semantics` 4.3.0 passed the seven-day release-age threshold on **2026-10-11 at 03:56 BST**, but the published artifact still reproduces the `max-stale` flaw; the earlier “published fix” description is corrected. Retained 4.2.0; `sprintf-js` remains unpatched at 1.1.3 and the rejected global-agent 4.1.3 override stays excluded. Inspected build paths do not enable a shared HTTP cache; package-level reproduction is not an app exploit. Next action: qualify an upstream fix before updating. [Artifact, behaviour and independent review evidence](packaging-dependency-follow-up-2026-10-13.md).
   - **Earlier validation (2026-10-13):** 25 focused dependency/proxy tests and build/typecheck passed; that full audit retained 9 affected entries (1 high, 8 moderate), production audit zero warnings. No dependency, release or Git mutation occurred in that follow-up; S3 remains open. The November entry above records the current audit separately. [Original compatibility decisions](packaging-dependency-evidence-2026-10-08.md).
 
@@ -43,3 +43,39 @@ Historical detail retained from the roadmap on 2026-11-05. Current status and op
   - **Latest full repeat — qualification passed, 2026-10-11:** final full-pass evidence/roadmap commit `ba87c40` is pushed; source/test/workflow unchanged at `324cf59`. Exactly one native/full-bounded [run 38134956560](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/38134956560) passed both builds/typechecks, 1,098 units and all 192 smoke tests first time (7m 18.21s report), zero retries/failures/flakes/skips. Inspected every result, logs and intentional layout/typing receipts; no errors, stderr or cleanup issues reported. Exact selection matches the preceding clean run; artifacts uploaded and both jobs cleaned up. [Repeat evidence and limits](ci-smoke-trial-2026-10-09.md#thirteenth-bounded-native-full-attempt--inspected-repeat-pass-2026-10-11).
   - **Delivery review and merge complete — 2026-10-11:** final repeat evidence `6c22d2a`, approved helper fix `b83d504` and final review evidence `ef0fa40` are included in owner-approved [PR #42](https://github.com/NetworkMD87/Notes-and-codes/pull/42), merged at 12:48 BST as `ada02e6f6d333e20631d041dd83b913bafdc562a` from base `5ecb902`. Two new regressions failed before repair, all 46 focused units passed afterward, and independent re-review cleared the finding. Inspected [helper-fix PR CI](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/38136290309), [final-head PR CI](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/38136563284) and [merged-master CI](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/38136933846) each passed build/typecheck and all 1,101 units in 101 files; smoke correctly skipped and job cleanup completed. The auxiliary strict helper check retains only the pid diagnostic that predated this branch. [Scope, evidence and limits](ci-smoke-trial-2026-10-09.md#final-delivery-review-outcome--2026-10-11). The trial branch is retained; no full rerun or release occurred and the quiet follow-up remains stopped.
   - **Completion gate met — 2026-10-11:** a clean full suite followed by a consistent full repeat on unchanged source/test/workflow, both with zero retries. This establishes the agreed bounded hosted evidence, not universal freedom from intermittent failures. Owner-approved merge is complete; promoting smoke to automatic push/PR gating remains a separate owner decision and smoke stays manual-only.
+
+## November 2026 dependency verification
+
+- [x] **NC-01/02 — Parser and shipped-runtime patches released in v1.22.0 (2026-11-05).** Markdown-it **14.3.3**, DOMPurify **3.4.17** and Electron **43.8.4**; release-age safeguard retained.
+  Malformed-reference guards failed before repair and passed after; build, unit, type and focused Electron checks passed. [Results and limits](release-1.22.0-evidence.md).
+- [x] **NC-03 — Conditional findings assessed (2026-11-05).** Conservative parser/sanitizer options remain; the imported #1/#5 explanation swap is corrected in the [release evidence](release-1.22.0-evidence.md). Both render outputs retain sanitization and ordinary reference links.
+- [x] **NC-04 — Compatible tooling patches delivered with v1.22.0 (2026-11-05).** Vite **7.3.7**, Vitest/mocker **4.1.12**, Undici **6.29.1 / 7.30.1**, fast-uri **3.1.9**; matching Vitest siblings updated together.
+  Full audit: six moderate entries in one minimatch chain; production audit: zero. Prior HTTP-cache and sprintf qualifications were not repeated. [Release evidence](release-1.22.0-evidence.md).
+
+### Electron 45 qualification
+
+- [x] **Initial Electron 45 compatibility verified 2026-11-25.** The isolated **45.3.4** candidate passed build and test typing, 32 focused units, 11 development smoke checks, 3 unpacked Windows runtime checks, and 4 tests using the real Windows clipboard. The existing guarded clipboard bridge handled the [asynchronous clipboard API](https://www.electronjs.org/blog/electron-44-0) without a production code change.
+- [x] **Electron 45.5.0 candidate verified 2026-11-25.** An owner-approved one-time exception admitted only [Electron 45.5.0](https://releases.electronjs.org/release/v45.5.0). Build, test typing, 32 focused units, 11 development smoke checks, three unpacked Windows runtime checks and four real clipboard tests passed.
+- [x] **Applied to the main checkout 2026-11-25.** The verified Electron binary and dependency pin match the candidate. Build, test typing and four Windows smoke tests passed in the main checkout. The seven-day rule remains active for future updates.
+  Released in [v1.22.2](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.2). Electron 43, used by v1.22.1, is scheduled to [reach end of support on 2027-01-05](https://releases.electronjs.org/schedule).
+
+## Release history through v1.21.3
+
+| Release | Outcome |
+| --- | --- |
+| **v1.21.3** · 2026-10-09 | Context menus stay within the window; same-named tabs show distinguishing folder labels and accessible file identities. [Release evidence](release-1.21.3-evidence.md). |
+| **v1.21.2** · 2026-10-08 | Electron and Markdown security updates, compatible packaging/tooling dependency fixes, and remembered dialog folders. [Release evidence](release-1.21.2-evidence.md). |
+| **v1.21.1** · 2026-10-02 | Reliable split-pane and overlapping saves; rename/save-path and stale-history fixes; in-place tab updates while typing. |
+| **v1.21.0** · 2026-09-04 | Markdown authoring tools and smart lists; preview before Save As; safe task checkboxes; clearer responsive Editor settings. |
+| **v1.20.0** · 2026-09-03 | Markdown Preview Off, Side by side, and Focus layouts; accessible resizing and focus; optional restoration of mode and divider position across restarts. |
+| **v1.19.5** · 2026-08-18 | Optional persistent minimap; wrapped text stays clear of it at startup and after editor-font changes. |
+| **v1.19.4** · 2026-08-18 | Tighter and fully themed tab sizing; Find in Files path and selection correctness; distinct Slate TXT and Lime Markdown badges. |
+| **v1.19.3** · 2026-08-17 | Responsive bounded tabs keep long filenames, badges, and close controls usable; natural-width tabs remain available in Appearance settings. |
+| **v1.19.2** · 2026-08-15 | Electron and build-toolchain security update; offline PDF exports; guarded app navigation; reliable external-change warnings after **Keep mine**. |
+| **v1.19.1** · 2026-08-13 | Explorer opens replace only a disposable blank placeholder; the highlighter persists its active colour. |
+| **v1.19.0** · 2026-08-09 | Quality, scale, and keyboard-access pass: semantic controls and dialogs, 20k-file responsiveness, workspace exclusions, scoped/cancellable Find in Files, session/preview efficiency, and installed-build accessibility validation. |
+| **v1.18.1** · 2026-08-08 | Markdown dependency hardening and deterministic Windows Electron smoke teardown. Production dependency audit was clean at that release. |
+| **v1.17.0–v1.18.0** · 2026-08-07 | Fully offline UK/US spell checking, settings and personal dictionary, then right-click corrections and startup file-open readiness fixes. |
+| **v1.14.0–v1.16.0** · 2026-07 | Settings home, configurable hotkey, launch-on-login, design polish, Format Document hotkey repair, Find in Files, and sidebar recent folders. |
+| **v1.9.0–v1.13.0** · 2026-07 | In-app Help, drag-reorder tabs, visual/token polish, file-type badges, highlighter cursor, taskbar/Explorer identity work, and the completed audit remediation. |
+| **v1.0.0–v1.7.0** | Core editor: tabs and splits, themes, recovery and encoding, diffs, snippets and paste history, tray/hotkey, file routing, safety prompts, zoom, file watching, history, Markdown export, autosave, Format Document, folder mode, and highlighting. |

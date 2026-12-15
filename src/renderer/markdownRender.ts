@@ -37,5 +37,5 @@ export function renderMarkdown(src: string): string {
 /** Insert sanitized preview nodes directly, avoiding serialization and a second HTML parse.
  *  Keep the string renderer for self-contained HTML/PDF exports. */
 export function renderMarkdownFragment(src: string): DocumentFragment {
-  return DOMPurify.sanitize(md.render(src), { RETURN_DOM_FRAGMENT: true })
+  return DOMPurify.sanitize(md.render(src), { RETURN_DOM_FRAGMENT: true }) ?? document.createDocumentFragment()
 }

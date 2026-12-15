@@ -4,52 +4,53 @@ Last updated: 2026-12-15
 
 ## 🎯 Next up
 
-[v1.22.2 is published and the in-place Windows upgrade is verified](#v1222-installed-verification). The [next feature](#4-feature-ideas--decision-required) is open for an owner decision.
+**Next decision** — Review the [verified DOMPurify update](#markdown-runtime-alerts) for publication to `master`. After it lands, check CI and both Dependabot alerts.
 
-Open work first; shipped history and settled decisions last. Based on the **2026-09-08 audit of v1.21.0**; reliability fixes and P1 released in **v1.21.1** on **2026-10-02**.
+Keep [v1.22.2](#v1222-installed-verification) current. Include DOMPurify and the December build-tool updates in the next normal app release.
 
-Security dependency follow-up added on **2026-10-08** after checking the current source and live npm advisories. Earlier security fixes remain recorded at their original scope; they do not close newer advisories.
-
-**Legend:** 🐛 open defect · 🛠️ fixed, awaiting release · ⬜ planned · ❓ decision required · 🧊 parked / deferred · 💡 someday · ✅ shipped · **S / M / L** effort where already estimated.
+**Product decision** — Choose whether to adopt, defer or reject a [feature idea](#4-feature-ideas--decision-required). None is scheduled.
 
 | At a glance | Status / order |
 | --- | --- |
-| [Security dependencies](#december-cross-spawn-follow-up) | `cross-spawn` 7.1.1 verified locally. CI passed with [`tar` 7.5.24](#december-tar-follow-up), which had 16 open alerts on 2026-12-03. Both version 8 upgrades await build-tool support. The [November minimatch follow-up](#november-security-patch-handoff) is still open. |
+| [Security dependencies](#markdown-runtime-alerts) | 23 open GitHub lockfile alerts on 2026-12-15 (2 runtime addressed locally, 21 development). [All three cross-spawn alerts closed](#december-cross-spawn-follow-up). |
 | [Reliability](#1-reliability--completed) | R1–R4 released in v1.21.1. |
 | [UI and performance](#2-ui-and-performance--planned) | Libron and part of P2 shipped in v1.22.0. U4 and U5 shipped in v1.22.1. Quick Open accessibility shipped in v1.22.2. Open work includes folder-tree access and performance, search speed, and large Markdown previews. |
-| [Delivery and existing features](#3-delivery-and-existing-features) | Bounded full CI qualification merged. Safe Replace follows the deferred MSIX trial, then snippet placeholders. |
+| [Delivery and existing features](#3-delivery-and-existing-features) | [MSIX](#microsoft-store-release-via-msix) remains deferred. Safe Replace follows MSIX, then snippet placeholders. |
 | [Feature decisions](#4-feature-ideas--decision-required) | Four suggestions; **none approved or scheduled**. |
 | [Parked work](#5-parked-and-deferred) | Retained for later; no implied commitment. |
 | Latest release | [v1.22.2](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.2) makes Quick Open accessible to Narrator and updates Electron to 45.5.0. [Windows upgrade verified](#v1222-installed-verification). |
 
 ---
 
-## Security dependencies — 2026-10-08 follow-up
+## Security dependencies
+
+### Markdown runtime alerts
+
+- [x] **DOMPurify 3.5.1 verified locally (2026-12-15).** The build, test type checks, 1,120 units and three Electron checks passed, including [preview](tests/smoke/markdown-preview-render.spec.ts) and [HTML/PDF export](tests/smoke/electron-runtime.spec.ts).
+  v1.22.2 uses 3.4.17 with the affected template option disabled. The updated [renderer](src/renderer/markdownRender.ts) returns an empty preview if sanitization produces no document. [Regression tests](tests/unit/markdownRender.test.ts).
+- [ ] **Awaiting publication.** Confirm CI and closure of [#56](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/56) and [#55](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/55) after the update reaches `master`.
+
+### Packaging dependencies
+
+- [ ] **Review glob [#58](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/58).** The lockfile resolves 7.2.3 for `@electron/asar` and `rimraf`. Check for compatible parent updates that allow the fix in 14.0.6.
 
 ### December cross-spawn follow-up
 
-- [x] **Verified `cross-spawn` 7.1.1 locally (2026-12-15).** Both build tools share one patched copy. The build, 1,119 unit tests and Windows x64 installer and portable builds passed. After publication, confirm Dependabot closes [#41](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/41), [#57](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/57) and [#60](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/60).
+- [x] **Updated `cross-spawn` to 7.1.1 on `master` (2026-12-15).** GitHub marked [#41](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/41), [#57](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/57) and [#60](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/60) fixed.
+  Both dependency paths, 1,119 unit tests and both Windows x64 packages passed locally. [CI on 5813536](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/49536103341) passed build and units. Smoke tests were skipped.
 - [ ] **Defer `cross-spawn` 8** until `builder-util` and `@malept/cross-spawn-promise` both support it.
 
 ### December tar follow-up
 
-- [x] **`tar` 7.5.24 lockfile update verified (2026-12-03).** Both packaging paths resolved to the patched copy, and the targeted advisory disappeared from npm audit. Fresh `node-gyp` header extraction and Windows x64 installer and portable builds passed locally. CI passed on `8f5493d`, including the clean install, type-check, build and unit tests. [CVE-2026-140242](https://github.com/advisories/GHSA-ph3c-p786-j4rp) · [CI run](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/47178577698).
-- [ ] **`tar` 8 blocked on build-tool support.** As of 2026-12-03, Dependabot shows 16 open alerts on `7.5.24` (15 high, one medium). Version 8.0.2 or later addresses all 16. Both packaging paths still request version 7, and `node-gyp` uses the version 7 streaming API. Recheck both dependencies when upstream releases compatible versions. [Dependabot alerts](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot?q=is%3Aopen+manifest%3Apackage-lock.json+package%3Atar) · [Migration guide](https://github.com/isaacs/node-tar/blob/v8.1.1/README.md#migration-from-version-7).
-
-### v1.22.0 release and installed acceptance
-
-- [x] **Release v1.22.0 — Published 2026-11-05.** Installer and portable assets were built from tag `v1.22.0` at `ea787a1`; Windows CI and four packaged runtime/font checks passed.
-  Defender scans, uploaded hashes/sizes and independent public-download checks passed. [Release](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.0); [evidence and limits](docs/release-1.22.0-evidence.md).
-- [x] **Installed-app acceptance — Owner-confirmed 2026-11-05.** The owner reports v1.22.0 installed and working fine, with existing notes and settings present. This is general installed acceptance, not separate verification of every feature or manual test. [Evidence and remaining limits](docs/release-1.22.0-evidence.md#owner-installed-acceptance).
+- [x] **Updated `tar` to 7.5.24 (2026-12-03).** Both build paths passed verification. The targeted advisory cleared from npm audit.
+  Fresh header extraction and Windows x64 installer and portable builds passed locally. CI passed on `8f5493d`, including the clean install, type-check, build and unit tests. [CVE-2026-140242](https://github.com/advisories/GHSA-ph3c-p786-j4rp) · [CI run](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/47178577698).
+- [ ] **Blocked — `tar` 8.** [18 open alerts](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot?q=is%3Aopen+manifest%3Apackage-lock.json+package%3Atar) on 2026-12-15 (17 high, one medium). All require at least 8.0.2 to clear together.
+  `node-gyp` 13.2.0 supports tar 8, but `@electron/rebuild` 4.2.0 requires node-gyp 12 and `app-builder-lib` still requests tar 7. Recheck both paths and fresh header extraction before [migration](https://github.com/isaacs/node-tar/blob/v8.1.1/README.md#migration-from-version-7).
 
 ### November security patch handoff
 
-- [x] **NC-01/02 — Parser and shipped-runtime patches released in v1.22.0 (2026-11-05).** Markdown-it **14.3.3**, DOMPurify **3.4.17** and Electron **43.8.4**; release-age safeguard retained.
-  Malformed-reference guards failed before repair and passed after; build, unit, type and focused Electron checks passed. [Results and limits](docs/release-1.22.0-evidence.md).
-- [x] **NC-03 — Conditional findings assessed (2026-11-05).** Conservative parser/sanitizer options remain; the imported #1/#5 explanation swap is corrected in the [release evidence](docs/release-1.22.0-evidence.md). Both render outputs retain sanitization and ordinary reference links.
-- [x] **NC-04 — Compatible tooling patches delivered with v1.22.0 (2026-11-05).** Vite **7.3.7**, Vitest/mocker **4.1.12**, Undici **6.29.1 / 7.30.1**, fast-uri **3.1.9**; matching Vitest siblings updated together.
-  Full audit: six moderate entries in one minimatch chain; production audit: zero. Prior HTTP-cache and sprintf qualifications were not repeated. [Release evidence](docs/release-1.22.0-evidence.md).
-- [ ] **NC-04 residual — Blocked upstream.** Await a compatible minimatch parent fix; even app-builder-lib **26.18.1** still requests minimatch **^10.2.5**. The flaw requires optimization level **2+**, while inspected callers use **1**. No forced major override or suppression. [Advisory and qualification](docs/release-1.22.0-evidence.md#remaining-advisories-and-acceptance-limits).
+- [ ] **NC-04 — Await compatible minimatch updates** for [#32](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/32) and [#42](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/42). Check all locked copies against both fixes (11.0.1 and 11.0.8). `app-builder-lib` requests 10.x. No forced major override or suppression.
+  The [November analysis](docs/release-1.22.0-evidence.md#remaining-advisories-and-acceptance-limits) found callers using optimization level 1 where the original issue required 2+. Assess the newer alert separately.
 
 ### Earlier dependency work
 
@@ -57,13 +58,6 @@ Security dependency follow-up added on **2026-10-08** after checking the current
 - [x] **S2 — Electron runtime and remembered dialog folders** — released in v1.21.2. Local and CI checks have recorded limits; native-picker and installed replacement were not manually exercised. [Release evidence](docs/release-1.21.2-evidence.md); [historical detail](docs/roadmap-archive.md#earlier-security-dependency-history).
 - [ ] **S3 — Upstream dependency follow-ups.** HTTP-cache 4.3.0 failed qualification; retain 4.2.0 and sprintf-js 1.1.3 until fixes are qualified. The rejected global-agent override stays excluded. [Evidence and prior audit](docs/packaging-dependency-follow-up-2026-10-13.md); [historical detail](docs/roadmap-archive.md#earlier-security-dependency-history).
 - [x] **S4 — Compatible dependency fixes** — released in v1.21.2. The 2026-10-08 production audit had zero warnings; S3 remains open. [Evidence](docs/packaging-dependency-evidence-2026-10-08.md#s4-and-proxy-replacement-qualification).
-
-### Electron runtime upgrade
-
-- [x] **Initial Electron 45 compatibility verified 2026-11-25.** The isolated **45.3.4** candidate passed build and test typing, 32 focused units, 11 development smoke checks, 3 unpacked Windows runtime checks, and 4 tests using the real Windows clipboard. The existing guarded clipboard bridge handled the [asynchronous clipboard API](https://www.electronjs.org/blog/electron-44-0) without a production code change.
-- [x] **Electron 45.5.0 candidate verified 2026-11-25.** An owner-approved one-time exception admitted only [Electron 45.5.0](https://releases.electronjs.org/release/v45.5.0). Build, test typing, 32 focused units, 11 development smoke checks, three unpacked Windows runtime checks and four real clipboard tests passed.
-- [x] **Applied to the main checkout 2026-11-25.** The verified Electron binary and dependency pin match the candidate. Build, test typing and four Windows smoke tests passed in the main checkout. The seven-day rule remains active for future updates.
-  Released in [v1.22.2](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.2). Electron 43, used by v1.22.1, is scheduled to [reach end of support on 2027-01-05](https://releases.electronjs.org/schedule).
 
 ---
 
@@ -75,7 +69,7 @@ R1–R4 shipped in v1.21.1: shared split-pane models, ordered saves that preserv
 
 ## 2. UI and performance — planned
 
-The 2026-11-18 audit used the local v1.22.0 Electron build with disposable profiles and synthetic files. Feature-specific checks in the installed app and with Narrator remain outstanding. Open proposals await scope approval and scheduling.
+The 2026-11-18 audit used a local v1.22.0 build, disposable profiles and synthetic files. [Quick Open](#u6-make-quick-open-results-accessible) later passed local Narrator checks. Feature-specific installed checks and other Narrator checks remain outstanding. Proposals await scope approval and scheduling.
 
 ### UI / keyboard access
 
@@ -131,7 +125,7 @@ The 2026-11-18 audit used the local v1.22.0 Electron build with disposable profi
 
 ## 3. Delivery and existing features
 
-The reliability fixes are released; the remaining delivery sequence follows. The CI experiment is not a release blocker.
+The [MSIX trial](#microsoft-store-release-via-msix) remains deferred.
 
 ### CI renderer smoke support
 
@@ -238,6 +232,16 @@ The reliability fixes are released; the remaining delivery sequence follows. The
 - [x] **Windows upgrade — Owner accepted 2026-11-18.** The in-place upgrade from v1.22.0 preserved the existing settings and saved session files byte for byte.
   The installed v1.22.1 window opened and responded, and the owner said it looked good. [Release](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.1)
 
+### v1.22.0 release and installed acceptance
+
+- [x] **Release v1.22.0 — Published 2026-11-05.** Installer and portable assets were built from tag `v1.22.0` at `ea787a1`; Windows CI and four packaged runtime/font checks passed.
+  Defender scans, uploaded hashes/sizes and independent public-download checks passed. [Release](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.0); [evidence and limits](docs/release-1.22.0-evidence.md).
+- [x] **Installed-app acceptance — Owner-confirmed 2026-11-05.** The owner reports v1.22.0 installed and working fine, with existing notes and settings present. This is general installed acceptance, not separate verification of every feature or manual test. [Evidence and remaining limits](docs/release-1.22.0-evidence.md#owner-installed-acceptance).
+
+### Electron runtime upgrade
+
+- [x] **Electron 45.5.0 shipped in v1.22.2 (2026-11-25).** The one-time exception applied only to this version. The seven-day rule remains active. [Candidate and clipboard checks](docs/roadmap-archive.md#electron-45-qualification).
+
 ### Release history
 
 | Release | Outcome |
@@ -245,22 +249,8 @@ The reliability fixes are released; the remaining delivery sequence follows. The
 | **v1.22.2** · 2026-11-25 | Narrator support and an empty state for Quick Open, plus Electron 45.5.0. After correcting the truncation assertion from [the initial CI run](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/45723721070), [tagged Windows CI](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/45724270701) and three unpacked-app checks passed. GitHub installer and portable SHA-256 digests match the local packages. [Release](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.2) |
 | **v1.22.1** · 2026-11-18 | Narrow-window tabs and skipped-file search notices. Windows CI and four unpacked-app smoke tests passed. Installer and portable sizes and SHA-256 hashes match the tagged build. [PR #43](https://github.com/NetworkMD87/Notes-and-codes/pull/43) · [Release CI](https://github.com/NetworkMD87/Notes-and-codes/actions/runs/44330264878) · [Release](https://github.com/NetworkMD87/Notes-and-codes/releases/tag/v1.22.1) |
 | **v1.22.0** · 2026-11-05 | Markdown/runtime security patches, offline Libron fonts, partial preview optimization and stronger test tooling. Owner confirms installation works and notes/settings are preserved. [Release evidence](docs/release-1.22.0-evidence.md). |
-| **v1.21.3** · 2026-10-09 | Context menus stay within the window; same-named tabs show distinguishing folder labels and accessible file identities. [Release evidence](docs/release-1.21.3-evidence.md). |
-| **v1.21.2** · 2026-10-08 | Electron and Markdown security updates, compatible packaging/tooling dependency fixes, and remembered dialog folders. [Release evidence](docs/release-1.21.2-evidence.md). |
-| **v1.21.1** · 2026-10-02 | Reliable split-pane and overlapping saves; rename/save-path and stale-history fixes; in-place tab updates while typing. |
-| **v1.21.0** · 2026-09-04 | Markdown authoring tools and smart lists; preview before Save As; safe task checkboxes; clearer responsive Editor settings. |
-| **v1.20.0** · 2026-09-03 | Markdown Preview Off, Side by side, and Focus layouts; accessible resizing and focus; optional restoration of mode and divider position across restarts. |
-| **v1.19.5** · 2026-08-18 | Optional persistent minimap; wrapped text stays clear of it at startup and after editor-font changes. |
-| **v1.19.4** · 2026-08-18 | Tighter and fully themed tab sizing; Find in Files path and selection correctness; distinct Slate TXT and Lime Markdown badges. |
-| **v1.19.3** · 2026-08-17 | Responsive bounded tabs keep long filenames, badges, and close controls usable; natural-width tabs remain available in Appearance settings. |
-| **v1.19.2** · 2026-08-15 | Electron and build-toolchain security update; offline PDF exports; guarded app navigation; reliable external-change warnings after **Keep mine**. |
-| **v1.19.1** · 2026-08-13 | Explorer opens replace only a disposable blank placeholder; the highlighter persists its active colour. |
-| **v1.19.0** · 2026-08-09 | Quality, scale, and keyboard-access pass: semantic controls and dialogs, 20k-file responsiveness, workspace exclusions, scoped/cancellable Find in Files, session/preview efficiency, and installed-build accessibility validation. |
-| **v1.18.1** · 2026-08-08 | Markdown dependency hardening and deterministic Windows Electron smoke teardown. Production dependency audit was clean at that release; current warnings are tracked in S3/S4. |
-| **v1.17.0–v1.18.0** · 2026-08-07 | Fully offline UK/US spell checking, settings and personal dictionary, then right-click corrections and startup file-open readiness fixes. |
-| **v1.14.0–v1.16.0** · 2026-07 | Settings home, configurable hotkey, launch-on-login, design polish, Format Document hotkey repair, Find in Files, and sidebar recent folders. |
-| **v1.9.0–v1.13.0** · 2026-07 | In-app Help, drag-reorder tabs, visual/token polish, file-type badges, highlighter cursor, taskbar/Explorer identity work, and the completed audit remediation. |
-| **v1.0.0–v1.7.0** | Core editor: tabs and splits, themes, recovery and encoding, diffs, snippets and paste history, tray/hotkey, file routing, safety prompts, zoom, file watching, history, Markdown export, autosave, Format Document, folder mode, and highlighting. |
+
+[Earlier releases through v1.21.3](docs/roadmap-archive.md#release-history-through-v1213) · [November security patches and audit limits](docs/roadmap-archive.md#november-2026-dependency-verification)
 
 ---
 

@@ -24,7 +24,7 @@ function compareVersions(leftVersion: string, rightVersion: string): number {
 
 describe('shipped dependency security floors', () => {
   it.each([
-    { packageName: 'dompurify', patchedMinimum: '3.4.17' },
+    { packageName: 'dompurify', patchedMinimum: '3.5.0' },
     { packageName: 'linkify-it', patchedMinimum: '5.0.2' },
     // GHSA-gfr2-rv44-r23c: default multiline reference parsing blocks the renderer.
     { packageName: 'markdown-it', patchedMinimum: '14.3.3' },
