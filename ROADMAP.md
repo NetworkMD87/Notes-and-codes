@@ -1,6 +1,6 @@
 # Notes & Codes — Roadmap
 
-Last updated: 2026-12-03
+Last updated: 2026-12-15
 
 ## 🎯 Next up
 
@@ -14,7 +14,7 @@ Security dependency follow-up added on **2026-10-08** after checking the current
 
 | At a glance | Status / order |
 | --- | --- |
-| [Security dependencies](#december-tar-follow-up) | CI passed with `tar` 7.5.24. Dependabot shows 16 open `tar` alerts. `tar` 8 awaits build-tool support. The [November minimatch follow-up](#november-security-patch-handoff) is still open. |
+| [Security dependencies](#december-cross-spawn-follow-up) | `cross-spawn` 7.1.1 verified locally. CI passed with [`tar` 7.5.24](#december-tar-follow-up), which had 16 open alerts on 2026-12-03. Both version 8 upgrades await build-tool support. The [November minimatch follow-up](#november-security-patch-handoff) is still open. |
 | [Reliability](#1-reliability--completed) | R1–R4 released in v1.21.1. |
 | [UI and performance](#2-ui-and-performance--planned) | Libron and part of P2 shipped in v1.22.0. U4 and U5 shipped in v1.22.1. Quick Open accessibility shipped in v1.22.2. Open work includes folder-tree access and performance, search speed, and large Markdown previews. |
 | [Delivery and existing features](#3-delivery-and-existing-features) | Bounded full CI qualification merged. Safe Replace follows the deferred MSIX trial, then snippet placeholders. |
@@ -25,6 +25,11 @@ Security dependency follow-up added on **2026-10-08** after checking the current
 ---
 
 ## Security dependencies — 2026-10-08 follow-up
+
+### December cross-spawn follow-up
+
+- [x] **Verified `cross-spawn` 7.1.1 locally (2026-12-15).** Both build tools share one patched copy. The build, 1,119 unit tests and Windows x64 installer and portable builds passed. After publication, confirm Dependabot closes [#41](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/41), [#57](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/57) and [#60](https://github.com/NetworkMD87/Notes-and-codes/security/dependabot/60).
+- [ ] **Defer `cross-spawn` 8** until `builder-util` and `@malept/cross-spawn-promise` both support it.
 
 ### December tar follow-up
 
